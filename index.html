@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>മീലാദ് നബി ആശംസാ കാർഡ് | CM Centre Cheruvattoor</title>
-    <!-- Google Fonts -->
+    <title>മീലാദ് നബി ആശംസാ കാർഡ്</title>
     <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -36,11 +35,6 @@
             margin-bottom: 5px;
         }
 
-        .header p {
-            font-size: 14px;
-            color: #cbd5e1;
-        }
-
         .container {
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
@@ -54,7 +48,7 @@
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             text-align: left;
         }
 
@@ -75,16 +69,10 @@
             color: #ffffff;
             font-size: 15px;
             outline: none;
-            transition: all 0.3s ease;
         }
 
         input[type="text"] {
-            text-transform: uppercase; /* ടൈപ്പ് ചെയ്യുമ്പോൾ Capital ആയി കാണിക്കും */
-        }
-
-        input[type="text"]:focus {
-            border-color: #d4af37;
-            box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+            text-transform: uppercase;
         }
 
         .preview-area {
@@ -92,7 +80,6 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #000;
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 8px 20px rgba(0,0,0,0.5);
@@ -115,20 +102,10 @@
             cursor: pointer;
             width: 100%;
             box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
-            transition: transform 0.2s, box-shadow 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-        }
-
-        .btn-download:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
-        }
-
-        .btn-download:active {
-            transform: translateY(0);
         }
 
         .footer {
@@ -186,8 +163,8 @@
         let userImage = null;
         const bgImage = new Image();
         
-        // നിങ്ങൾ നൽകിയ ബാക്ക്ഗ്രൗണ്ട് ഡിസൈൻ ഇമേജ്
-        bgImage.src = 'poster_bg.png';
+        // പോസ്റ്റർ ബാക്ക്ഗ്രൗണ്ട് ചിത്രം
+        bgImage.src = 'poster_bg.jpg';
 
         bgImage.onload = function() {
             canvas.width = bgImage.width;
@@ -198,12 +175,12 @@
         function renderPoster() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // 1. സർക്കിളിന്റെ കൃത്യമായ പോയിന്റുകൾ (വലുപ്പത്തിനനുസരിച്ച് സ്വയം സെറ്റാകും)
-            const centerX = canvas.width * 0.5;
-            const centerY = canvas.height * 0.638; 
-            const radius = canvas.width * 0.18;
+            // 1. ഫോട്ടോ വരുന്ന റൗണ്ട് സർക്കിളിന്റെ സ്ഥാനം (Image Pos)
+            const centerX = canvas.width * 0.501;
+            const centerY = canvas.height * 0.635; 
+            const radius = canvas.width * 0.165;
 
-            // 2. യൂസർ ഫോട്ടോ സർക്കിളിനുള്ളിൽ ഫിറ്റ് ചെയ്യൽ
+            // 2. യൂസർ ഫോട്ടോ സർക്കിളിൽ വരയ്ക്കുന്നു
             if (userImage) {
                 ctx.save();
                 ctx.beginPath();
@@ -211,7 +188,6 @@
                 ctx.closePath();
                 ctx.clip();
 
-                // ഫോട്ടോ വലിച്ചു നീട്ടാതെ ക്രമീകരിക്കാനുള്ള അൽഗോരിതം
                 let aspect = userImage.width / userImage.height;
                 let drawWidth = radius * 2;
                 let drawHeight = (radius * 2) / aspect;
@@ -227,32 +203,27 @@
                 ctx.restore();
             }
 
-            // 3. മെയിൻ ഡിസൈൻ ഫ്രെയിം വരയ്ക്കുന്നു
+            // 3. മെയിൻ ഫ്രെയിം മുകളിൽ വരയ്ക്കുന്നു
             ctx.drawImage(bgImage, 0, 0);
 
-            // 4. പേര് എപ്പോഴും Capital Letters ആയി താഴത്തെ ബാനറിൽ വരയ്ക്കൽ
+            // 4. പേര് ടൈപ്പ് ചെയ്യുമ്പോൾ ബാനറിൽ വരുന്നു
             const rawName = nameInput.value.trim();
             if (rawName) {
-                const userNameText = rawName.toUpperCase(); // Small letter കൊടുത്താലും Capital ആക്കും
+                const userNameText = rawName.toUpperCase();
                 ctx.save();
-                const nameY = canvas.height * 0.812; 
+                const nameY = canvas.height * 0.810; 
 
                 ctx.fillStyle = '#FFFFFF';
                 ctx.font = 'bold 36px "Poppins", sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                
-                // ഷാഡോ ഇഫക്റ്റ്
-                ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
-                ctx.shadowBlur = 4;
 
-                const maxWidth = canvas.width * 0.45;
+                const maxWidth = canvas.width * 0.40;
                 ctx.fillText(userNameText, centerX, nameY, maxWidth);
                 ctx.restore();
             }
         }
 
-        // Image Upload Event
         imgInput.addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (file) {
@@ -268,10 +239,8 @@
             }
         });
 
-        // Name Change Event
         nameInput.addEventListener('input', renderPoster);
 
-        // Download Event
         downloadBtn.addEventListener('click', function() {
             const link = document.createElement('a');
             link.download = 'milad-poster-atava.png';
